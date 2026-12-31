@@ -6,7 +6,7 @@ import {
   getNoteByIdController,
   getNotesController,
   updateNoteController,
-} from "../controllers/notes.js";
+} from "../controllers/notes.controller.js";
 
 const router = express.Router();
 

@@ -5,7 +5,7 @@ import {
   getNoteById,
   getNotes,
   updateNote,
-} from "../services/notes.js";
+} from "../services/notes.service.js";
 import { noteSchema, updateNoteSchema } from "../schemas/note.js";
 import z from "zod";
 import { parseNoteId } from "../utils/parseNoteId.js";
