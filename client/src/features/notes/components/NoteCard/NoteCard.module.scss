@@ -1,0 +1,32 @@
+@use '@/styles/variables' as *;
+
+.note {
+  padding: $spacing * 2;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  transition: border-color 0.2s ease;
+}
+
+.noteTitle {
+  margin: 0 0 $spacing;
+  color: $color-text;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.noteContent {
+  margin: 0;
+  color: $color-text;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .note {
+    &:hover {
+      border-color: $color-primary;
+    }
+  }
+}

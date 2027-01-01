@@ -1,4 +1,4 @@
-import express from "express";
+import express from 'express';
 
 import {
   createNoteController,
@@ -6,18 +6,18 @@ import {
   getNoteByIdController,
   getNotesController,
   updateNoteController,
-} from "../controllers/notes.controller.js";
+} from '../controllers/notes.controller.js';
 
 const router = express.Router();
 
-router.get("/", getNotesController);
+router.get('/', getNotesController);
 
-router.get("/:id", getNoteByIdController);
+router.get('/:id', getNoteByIdController);
 
-router.post("/", createNoteController);
+router.post('/', createNoteController);
 
-router.patch("/:id", updateNoteController);
+router.patch('/:id', updateNoteController);
 
-router.delete("/:id", deleteNoteController);
+router.delete('/:id', deleteNoteController);
 
 export { router };

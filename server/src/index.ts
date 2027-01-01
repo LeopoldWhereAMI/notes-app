@@ -1,5 +1,5 @@
-import { app } from "./app.js";
-import { prisma } from "./lib/prisma.js";
+import { app } from './app.js';
+import { prisma } from './lib/prisma.js';
 
 const port = Number(process.env.PORT) || 3000;
 
@@ -9,7 +9,7 @@ const server = app.listen(port, () => {
 
 let isShuttingDown = false;
 
-function shutdown(signal: "SIGINT" | "SIGTERM") {
+function shutdown(signal: 'SIGINT' | 'SIGTERM') {
   if (isShuttingDown) return;
 
   isShuttingDown = true;
@@ -17,16 +17,16 @@ function shutdown(signal: "SIGINT" | "SIGTERM") {
   console.log(`${signal} signal received: closing HTTP server`);
 
   const timerId = setTimeout(() => {
-    console.error("Graceful shutdown timed out");
+    console.error('Graceful shutdown timed out');
     process.exit(1);
   }, 10_000);
 
   server.close(async () => {
     try {
       await prisma.$disconnect();
-      console.log("Prisma disconnected");
+      console.log('Prisma disconnected');
       clearTimeout(timerId);
-      console.log("HTTP server closed");
+      console.log('HTTP server closed');
       process.exit(0);
     } catch (error) {
       console.error(error);
@@ -35,5 +35,5 @@ function shutdown(signal: "SIGINT" | "SIGTERM") {
   });
 }
 
-process.once("SIGINT", () => shutdown("SIGINT"));
-process.once("SIGTERM", () => shutdown("SIGTERM"));
+process.once('SIGINT', () => shutdown('SIGINT'));
+process.once('SIGTERM', () => shutdown('SIGTERM'));

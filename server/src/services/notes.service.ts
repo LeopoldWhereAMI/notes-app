@@ -1,6 +1,7 @@
-import type z from "zod";
-import { prisma } from "../lib/prisma.js";
-import type { noteSchema, updateNoteSchema } from "../schemas/note.js";
+import type z from 'zod';
+
+import { prisma } from '../lib/prisma.js';
+import type { noteSchema, updateNoteSchema } from '../schemas/note.js';
 
 type CreateNoteInput = z.infer<typeof noteSchema>;
 type UpdateNoteInput = z.infer<typeof updateNoteSchema>;
@@ -39,4 +40,4 @@ function updateNote(id: number, data: UpdateNoteInput) {
 function deleteNote(id: number) {
   return prisma.note.delete({ where: { id } });
 }
-export { getNotes, getNoteById, createNote, updateNote, deleteNote };
+export { createNote, deleteNote, getNoteById, getNotes, updateNote };

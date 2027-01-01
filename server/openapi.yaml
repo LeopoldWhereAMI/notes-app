@@ -10,15 +10,15 @@ paths:
     get:
       summary: Get all notes
       responses:
-        "200":
+        '200':
           description: List of notes
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Note"
-        "500":
+                  $ref: '#/components/schemas/Note'
+        '500':
           description: Internal server error
 
     post:
@@ -28,17 +28,17 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateNote"
+              $ref: '#/components/schemas/CreateNote'
       responses:
-        "201":
+        '201':
           description: Note created
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Note"
-        "400":
+                $ref: '#/components/schemas/Note'
+        '400':
           description: Validation error or invalid JSON
-        "500":
+        '500':
           description: Internal server error
 
   /api/notes/{id}:
@@ -55,17 +55,17 @@ paths:
     get:
       summary: Get a note by ID
       responses:
-        "200":
+        '200':
           description: Note found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Note"
-        "400":
+                $ref: '#/components/schemas/Note'
+        '400':
           description: Invalid ID
-        "404":
+        '404':
           description: Note not found
-        "500":
+        '500':
           description: Internal server error
 
     patch:
@@ -75,31 +75,31 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateNote"
+              $ref: '#/components/schemas/UpdateNote'
       responses:
-        "200":
+        '200':
           description: Note updated
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Note"
-        "400":
+                $ref: '#/components/schemas/Note'
+        '400':
           description: Invalid ID or validation error
-        "404":
+        '404':
           description: Note not found
-        "500":
+        '500':
           description: Internal server error
 
     delete:
       summary: Delete a note
       responses:
-        "204":
+        '204':
           description: Note deleted
-        "400":
+        '400':
           description: Invalid ID
-        "404":
+        '404':
           description: Note not found
-        "500":
+        '500':
           description: Internal server error
 
 components:
