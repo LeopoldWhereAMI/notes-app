@@ -1,10 +1,10 @@
 import { Eye, Pencil, Trash } from 'lucide-react';
+import { useState } from 'react';
 
 import type { Note } from '../../types/note';
-import styles from './NoteCard.module.scss';
-import { useState } from 'react';
-import NoteModal from '../NoteModal/NoteModal';
 import { formatDate } from '../../utils/formatDate';
+import NoteModal from '../NoteModal/NoteModal';
+import styles from './NoteCard.module.scss';
 
 type ModalMode = 'view' | 'edit' | 'delete';
 

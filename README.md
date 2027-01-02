@@ -15,4 +15,4 @@
 
 Для интеграционных тестов создайте отдельную базу `notes_test` и файл `server/.env.test` с её `DATABASE_URL`. Примените миграции из `server` командой `npx prisma migrate deploy --config prisma.test.config.ts`. Запустите тесты из корня через `npm test -w server`.
 
-Перед коммитом рекомендую запускать `npm run lint`и `npm run format:check`.
+Перед коммитом рекомендую запускать `npm run lint:fix`и `npm run format`.

@@ -1,4 +1,5 @@
 import { X } from 'lucide-react';
+
 import styles from './CloseButton.module.scss';
 
 type Props = {

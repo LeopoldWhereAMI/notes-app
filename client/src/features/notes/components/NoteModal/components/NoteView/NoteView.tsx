@@ -1,7 +1,8 @@
-import { formatDate } from '@/features/notes/utils/formatDate';
-import styles from './NoteView.module.scss';
 import type { Note } from '@/features/notes/types/note';
+import { formatDate } from '@/features/notes/utils/formatDate';
 import CloseButton from '@/shared/ui/CloseButton/CloseButton';
+
+import styles from './NoteView.module.scss';
 
 type Props = {
   note: Note;

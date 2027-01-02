@@ -39,4 +39,4 @@ async function deleteNote(id: number) {
   }
 }
 
-export { createNote, getNotes, deleteNote };
+export { createNote, deleteNote, getNotes };

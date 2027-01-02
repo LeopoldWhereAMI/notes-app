@@ -1,7 +1,8 @@
 import { Check } from 'lucide-react';
-import styles from './Notification.module.scss';
 import type { Dispatch, SetStateAction } from 'react';
+
 import CloseButton from '../ui/CloseButton/CloseButton';
+import styles from './Notification.module.scss';
 
 type Props = {
   message: string;

@@ -1,6 +1,7 @@
-import { X, AlertTriangle } from 'lucide-react';
+import { AlertTriangle, X } from 'lucide-react';
 
 import type { Note } from '@/features/notes/types/note';
+
 import styles from './NoteDeleteConfirm.module.scss';
 
 type Props = {

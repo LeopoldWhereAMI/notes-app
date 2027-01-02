@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Note } from '../../types/note';
-import styles from './NoteModal.module.scss';
-import NoteView from './components/NoteView/NoteView';
-import NoteDeleteConfirm from './components/NoteDeleteConfirm/NoteDeleteConfirm';
+
 import { deleteNote } from '../../api/note';
+import type { Note } from '../../types/note';
+import NoteDeleteConfirm from './components/NoteDeleteConfirm/NoteDeleteConfirm';
+import NoteView from './components/NoteView/NoteView';
+import styles from './NoteModal.module.scss';
 
 type Props = {
   note: Note;

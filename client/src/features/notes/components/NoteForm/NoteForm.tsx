@@ -17,6 +17,7 @@ export default function NoteForm({ onCreated }: Props) {
 
   async function submit() {
     if (title.trim().length === 0) {
+      setError('Заголовок не должен быть пустым');
       return;
     }
 

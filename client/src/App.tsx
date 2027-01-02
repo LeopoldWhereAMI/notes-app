@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import styles from './App.module.scss';
 import { getNotes } from './features/notes/api/note';
 import NoteForm from './features/notes/components/NoteForm/NoteForm';
