@@ -1,6 +1,8 @@
 @use '@/styles/variables' as *;
 
 .form {
+  max-width: 768px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: $spacing * 2;

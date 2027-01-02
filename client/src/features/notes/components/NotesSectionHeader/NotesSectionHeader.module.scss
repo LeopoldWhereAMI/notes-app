@@ -1,0 +1,24 @@
+@use '@/styles/variables' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px solid $color-border;
+}
+
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  gap: $spacing;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+}
+
+.count {
+  color: $color-text-secondary;
+}

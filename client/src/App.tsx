@@ -4,7 +4,9 @@ import styles from './App.module.scss';
 import { getNotes } from './features/notes/api/note';
 import NoteForm from './features/notes/components/NoteForm/NoteForm';
 import NotesList from './features/notes/components/NotesList/NotesList';
+import NotesSectionHeader from './features/notes/components/NotesSectionHeader/NotesSectionHeader';
 import type { Note } from './features/notes/types/note';
+import Header from './layout/Header/Header';
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([]);
@@ -37,19 +39,21 @@ function App() {
   }
 
   return (
-    <main className={styles.container}>
-      <h1 className={styles.title}>NoteSpace</h1>
+    <div>
+      {/* Header */}
+      <Header />
+      {/* Main */}
+      <main className={styles.container}>
+        <section className={styles.formSection}>
+          <NoteForm onCreated={(note) => setNotes((prev) => [...prev, note])} />
+        </section>
 
-      <section className={styles.formSection}>
-        <NoteForm onCreated={(note) => setNotes((prev) => [...prev, note])} />
-      </section>
-
-      <section className={styles.notesSection}>
-        <h2 className={styles.sectionTitle}>Мои заметки</h2>
-
-        <NotesList notes={notes} />
-      </section>
-    </main>
+        <section className={styles.notesSection}>
+          <NotesSectionHeader notesCount={notes.length} />
+          <NotesList notes={notes} />
+        </section>
+      </main>
+    </div>
   );
 }
 

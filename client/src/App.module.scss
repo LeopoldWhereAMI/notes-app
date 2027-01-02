@@ -1,18 +1,8 @@
-@use './styles/variables' as *;
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
 
 .container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 32px 24px;
-  box-sizing: border-box;
-}
-
-.title {
-  margin: 0 0 32px;
-  color: $color-primary;
-  font-size: 32px;
-  font-weight: 700;
+  @include container;
 }
 
 .formSection {
@@ -25,30 +15,9 @@
   gap: $spacing * 2;
 }
 
-.sectionTitle {
-  margin: 0;
-  color: $color-text;
-  font-size: 24px;
-}
-
-.empty {
-  margin: 0;
-  padding: 32px;
-  color: $color-text;
-  text-align: center;
-  background-color: $color-surface;
-  border: 1px dashed $color-border;
-  border-radius: $radius;
-}
-
 @media (max-width: 768px) {
   .container {
     padding: 16px;
-  }
-
-  .title {
-    font-size: 28px;
-    margin-bottom: 24px;
   }
 
   .formSection {

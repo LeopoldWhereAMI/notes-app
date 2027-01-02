@@ -6,6 +6,16 @@
   gap: $spacing * 2;
 }
 
+.empty {
+  margin: 0;
+  padding: 32px;
+  color: $color-text;
+  text-align: center;
+  background-color: $color-surface;
+  border: 1px dashed $color-border;
+  border-radius: $radius;
+}
+
 @media (max-width: 768px) {
   .notesGrid {
     grid-template-columns: 1fr;

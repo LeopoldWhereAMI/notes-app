@@ -1,0 +1,38 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  border-bottom: 1px solid $color-border;
+}
+
+.container {
+  @include container;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $spacing;
+  color: $color-primary;
+}
+
+.title {
+  color: $color-text;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 28px;
+    margin-bottom: $spacing-lg;
+  }
+}
