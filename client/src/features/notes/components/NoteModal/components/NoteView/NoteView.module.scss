@@ -25,21 +25,6 @@
   font-size: 12px;
 }
 
-.closeButton {
-  flex-shrink: 0;
-  padding: 6px;
-  color: $color-text-secondary;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid $color-primary;
-    outline-offset: 2px;
-  }
-}
-
 .body {
   min-height: 0;
   overflow-y: auto;
@@ -80,11 +65,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .closeButton:hover {
-    color: $color-text;
-    background-color: $color-background;
-  }
-
   .footer button:hover {
     background-color: color.adjust($color-primary, $lightness: -8%);
     border-color: color.adjust($color-primary, $lightness: -8%);

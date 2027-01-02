@@ -1,6 +1,7 @@
-import { Check, X } from 'lucide-react';
+import { Check } from 'lucide-react';
 import styles from './Notification.module.scss';
 import type { Dispatch, SetStateAction } from 'react';
+import CloseButton from '../ui/CloseButton/CloseButton';
 
 type Props = {
   message: string;
@@ -14,13 +15,7 @@ export default function Notification({ message, setNotification }: Props) {
 
       <span>{message}</span>
 
-      <button
-        className={styles.closeButton}
-        aria-label="Закрыть"
-        onClick={() => setNotification(null)}
-      >
-        <X size={16} />
-      </button>
+      <CloseButton onClick={() => setNotification(null)} />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { formatDate } from '@/features/notes/utils/formatDate';
 import styles from './NoteView.module.scss';
 import type { Note } from '@/features/notes/types/note';
-import { X } from 'lucide-react';
+import CloseButton from '@/shared/ui/CloseButton/CloseButton';
 
 type Props = {
   note: Note;
@@ -14,14 +14,13 @@ export default function NoteView({ note, onClose }: Props) {
       <div className={styles.header}>
         <div className={styles.titleWrapper}>
           <h2 className={styles.title}>{note.title}</h2>
+
           <time className={styles.date} dateTime={note.createdAt}>
             {formatDate(note.createdAt)}
           </time>
         </div>
 
-        <button className={styles.closeButton} aria-label="Закрыть" onClick={onClose}>
-          <X size={20} />
-        </button>
+        <CloseButton onClick={onClose} />
       </div>
 
       <div className={styles.body}>
