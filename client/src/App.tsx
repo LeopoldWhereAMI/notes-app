@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-
 import styles from './App.module.scss';
 import { getNotes } from './features/notes/api/note';
 import NoteForm from './features/notes/components/NoteForm/NoteForm';
@@ -7,13 +6,14 @@ import NotesList from './features/notes/components/NotesList/NotesList';
 import NotesSectionHeader from './features/notes/components/NotesSectionHeader/NotesSectionHeader';
 import type { Note } from './features/notes/types/note';
 import Header from './layout/Header/Header';
-import { Check } from 'lucide-react';
+import Notification from './shared/notifications/Notification';
+import useNotification from './shared/notifications/useNotification';
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [notification, setNotification] = useState<string | null>(null);
+  const { notification, setNotification } = useNotification();
 
   useEffect(() => {
     async function fetchNotes() {
@@ -37,16 +37,6 @@ function App() {
     setNotification('Заметка удалена');
   }
 
-  useEffect(() => {
-    if (!notification) return;
-
-    const timer = setTimeout(() => {
-      setNotification(null);
-    }, 3500);
-
-    return () => clearTimeout(timer);
-  }, [notification]);
-
   if (loading) {
     return <p>Loading notes...</p>;
   }
@@ -57,17 +47,10 @@ function App() {
 
   return (
     <div>
-      {/* Header */}
       <Header />
 
-      {notification && (
-        <div className={styles.notification} role="status" aria-live="polite">
-          <Check size={18} color="#55734e" />
-          <span>{notification}</span>
-        </div>
-      )}
+      {notification && <Notification message={notification} setNotification={setNotification} />}
 
-      {/* Main */}
       <main className={styles.container}>
         <section className={styles.formSection}>
           <NoteForm onCreated={(note) => setNotes((prev) => [...prev, note])} />

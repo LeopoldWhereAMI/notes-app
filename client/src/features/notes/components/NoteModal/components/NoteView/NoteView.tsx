@@ -19,7 +19,7 @@ export default function NoteView({ note, onClose }: Props) {
           </time>
         </div>
 
-        <button className={styles.closeButton} onClick={onClose} aria-label="Закрыть">
+        <button className={styles.closeButton} aria-label="Закрыть" onClick={onClose}>
           <X size={20} />
         </button>
       </div>

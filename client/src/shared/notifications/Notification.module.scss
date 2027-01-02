@@ -1,0 +1,66 @@
+@use '@/styles/variables' as *;
+
+.notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 240px;
+  padding: 14px 18px;
+
+  color: $color-text;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: 0 6px 24px rgb(52 51 48 / 8%);
+
+  animation: notificationEnter 0.2s ease-out;
+}
+
+.closeButton {
+  flex-shrink: 0;
+  padding: 6px;
+  color: $color-text-secondary;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes notificationEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .closeButton:hover {
+    color: $color-text;
+    background-color: $color-background;
+  }
+}
+
+@media (max-width: 768px) {
+  .notification {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    min-width: 0;
+  }
+}
