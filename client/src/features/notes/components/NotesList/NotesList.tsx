@@ -4,9 +4,10 @@ import styles from './NotesList.module.scss';
 
 type Props = {
   notes: Note[];
+  handleDeleted: (id: number) => void;
 };
 
-export default function NotesList({ notes }: Props) {
+export default function NotesList({ notes, handleDeleted }: Props) {
   return (
     <div>
       {notes.length === 0 ? (
@@ -14,7 +15,7 @@ export default function NotesList({ notes }: Props) {
       ) : (
         <div className={styles.notesGrid}>
           {notes.map((note) => (
-            <NoteCard note={note} key={note.id} />
+            <NoteCard note={note} key={note.id} onDeleted={handleDeleted} />
           ))}
         </div>
       )}

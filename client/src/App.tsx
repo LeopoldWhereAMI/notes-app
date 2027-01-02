@@ -7,11 +7,13 @@ import NotesList from './features/notes/components/NotesList/NotesList';
 import NotesSectionHeader from './features/notes/components/NotesSectionHeader/NotesSectionHeader';
 import type { Note } from './features/notes/types/note';
 import Header from './layout/Header/Header';
+import { Check } from 'lucide-react';
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [notification, setNotification] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchNotes() {
@@ -30,6 +32,21 @@ function App() {
     void fetchNotes();
   }, []);
 
+  function handleDeleted(id: number) {
+    setNotes((prev) => prev.filter((note) => note.id !== id));
+    setNotification('Заметка удалена');
+  }
+
+  useEffect(() => {
+    if (!notification) return;
+
+    const timer = setTimeout(() => {
+      setNotification(null);
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, [notification]);
+
   if (loading) {
     return <p>Loading notes...</p>;
   }
@@ -42,6 +59,14 @@ function App() {
     <div>
       {/* Header */}
       <Header />
+
+      {notification && (
+        <div className={styles.notification} role="status" aria-live="polite">
+          <Check size={18} color="#55734e" />
+          <span>{notification}</span>
+        </div>
+      )}
+
       {/* Main */}
       <main className={styles.container}>
         <section className={styles.formSection}>
@@ -50,7 +75,7 @@ function App() {
 
         <section className={styles.notesSection}>
           <NotesSectionHeader notesCount={notes.length} />
-          <NotesList notes={notes} />
+          <NotesList notes={notes} handleDeleted={handleDeleted} />
         </section>
       </main>
     </div>

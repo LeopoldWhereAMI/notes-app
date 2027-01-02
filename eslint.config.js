@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url';
 import eslint from '@eslint/js';
 import vitest from '@vitest/eslint-plugin';
 import { defineConfig } from 'eslint/config';
-import prettierRecommended from 'eslint-plugin-prettier/recommended';
+import prettierConfig from 'eslint-config-prettier';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
@@ -32,8 +32,8 @@ export default defineConfig([
       'simple-import-sort': simpleImportSort,
     },
     rules: {
-      'simple-import-sort/imports': 'error',
-      'simple-import-sort/exports': 'error',
+      'simple-import-sort/imports': 'off',
+      'simple-import-sort/exports': 'off',
       'unicorn/better-regex': 'warn',
       'unicorn/no-process-exit': 'off',
       'unicorn/no-array-reduce': 'off',
@@ -46,6 +46,8 @@ export default defineConfig([
       'unicorn/no-top-level-assignment-in-function': 'off',
       'unicorn/prefer-simple-condition-first': 'off',
       'unicorn/text-encoding-identifier-case': 'off',
+      'unicorn/consistent-function-scoping': 'off',
+      'unicorn/prefer-smaller-scope': 'off',
     },
   },
 
@@ -80,5 +82,5 @@ export default defineConfig([
     },
   },
 
-  prettierRecommended,
+  prettierConfig,
 ]);

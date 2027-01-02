@@ -29,4 +29,14 @@ async function createNote(title: string, content: string): Promise<Note> {
   return res.json();
 }
 
-export { createNote, getNotes };
+async function deleteNote(id: number) {
+  const res = await fetch(`/api/notes/${id}`, {
+    method: 'DELETE',
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to delete note');
+  }
+}
+
+export { createNote, getNotes, deleteNote };
